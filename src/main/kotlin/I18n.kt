@@ -155,6 +155,38 @@ interface Strings {
     val memoryQuote: String
     val memoryQuoteDate: String
 
+    // Calendar day headers
+    val daySun: String
+    val dayMon: String
+    val dayTue: String
+    val dayWed: String
+    val dayThu: String
+    val dayFri: String
+    val daySat: String
+
+    // Streak
+    val streakKeepGoing: String
+
+    // Detail
+    val playedWithEntry: String
+
+    // Settings options
+    val seconds5: String
+    val seconds10: String
+    val seconds30: String
+    val darkTheme: String
+    val lightTheme: String
+
+    // Subscription
+    val moodwaveProLabel: String
+    val renewsInfo: String
+    val subFeatureHistory: String
+    val subFeatureAi: String
+    val subFeaturePacks: String
+
+    // Count label
+    val saved: String
+
     // Other
     val quietAfternoon: String
     val generated: String
@@ -345,6 +377,27 @@ private object EN : Strings {
     override val memoryQuote = "One of those nights you want to bottle up and keep forever."
     override val memoryQuoteDate = "April 22 · Birthday dinner · Elated"
 
+    override val daySun = "S"
+    override val dayMon = "M"
+    override val dayTue = "T"
+    override val dayWed = "W"
+    override val dayThu = "T"
+    override val dayFri = "F"
+    override val daySat = "S"
+    override val streakKeepGoing = "day streak — keep it going!"
+    override val playedWithEntry = "Played with this entry"
+    override val seconds5 = "5 seconds"
+    override val seconds10 = "10 seconds"
+    override val seconds30 = "30 seconds"
+    override val darkTheme = "Dark"
+    override val lightTheme = "Light"
+    override val moodwaveProLabel = "Moodwave Pro ✦"
+    override val renewsInfo = "Renews May 29, 2026 · \$9.99/mo"
+    override val subFeatureHistory = "Unlimited history & cloud sync"
+    override val subFeatureAi = "AI-generated soundscapes"
+    override val subFeaturePacks = "All soundscape packs · 12 total"
+    override val saved = "saved"
+
     // Other
     override val quietAfternoon = "Quiet Afternoon"
     override val generated = "Generated"
@@ -531,6 +584,27 @@ private object ZH : Strings {
     // Quote
     override val memoryQuote = "那种你想把它装进瓶子永远保存的夜晚。"
     override val memoryQuoteDate = "4月22日 · 生日晚宴 · 兴奋"
+
+    override val daySun = "日"
+    override val dayMon = "一"
+    override val dayTue = "二"
+    override val dayWed = "三"
+    override val dayThu = "四"
+    override val dayFri = "五"
+    override val daySat = "六"
+    override val streakKeepGoing = "天连续打卡 — 继续加油！"
+    override val playedWithEntry = "与此条目一同播放"
+    override val seconds5 = "5 秒"
+    override val seconds10 = "10 秒"
+    override val seconds30 = "30 秒"
+    override val darkTheme = "深色"
+    override val lightTheme = "浅色"
+    override val moodwaveProLabel = "Moodwave Pro ✦"
+    override val renewsInfo = "续期 2026年5月29日 · ¥69/月"
+    override val subFeatureHistory = "无限历史记录与云同步"
+    override val subFeatureAi = "AI 生成音景"
+    override val subFeaturePacks = "全部音景包 · 共 12 个"
+    override val saved = "个已收藏"
 
     // Other
     override val quietAfternoon = "安静的午后"

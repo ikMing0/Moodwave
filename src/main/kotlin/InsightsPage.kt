@@ -166,14 +166,14 @@ private fun TopSoundscapes() {
 @Composable
 private fun WeeklyTrend() {
     CardLabel(I18n.s.weeklyTrend)
-    val days = listOf("Mon" to 0.4f, "Tue" to 0.7f, "Wed" to 0.55f, "Thu" to 0.9f, "Fri" to 0.6f, "Sat" to 0.3f, "Sun" to 0.45f)
+    val days = listOf(I18n.s.dayMon to 0.4f, I18n.s.dayTue to 0.7f, I18n.s.dayWed to 0.55f, I18n.s.dayThu to 0.9f, I18n.s.dayFri to 0.6f, I18n.s.daySat to 0.3f, I18n.s.daySun to 0.45f)
     Row(
         modifier = Modifier.fillMaxWidth().height(70.dp),
         horizontalArrangement = Arrangement.spacedBy(5.dp),
         verticalAlignment = Alignment.Bottom
     ) {
         days.forEach { (label, h) ->
-            val isThu = label == "Thu"
+            val isThu = label == I18n.s.dayThu
             Column(
                 modifier = Modifier.weight(1f),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -194,8 +194,8 @@ private fun WeeklyTrend() {
         days.forEach { (label, _) ->
             Text(
                 label, fontSize = 9.5.sp,
-                color = if (label == "Thu") MwTheme.accent else MwTheme.text3,
-                fontWeight = if (label == "Thu") FontWeight.Medium else FontWeight.Normal,
+                color = if (label == I18n.s.dayThu) MwTheme.accent else MwTheme.text3,
+                fontWeight = if (label == I18n.s.dayThu) FontWeight.Medium else FontWeight.Normal,
                 modifier = Modifier.weight(1f),
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center
             )
@@ -294,11 +294,15 @@ private fun MoodOverTime() {
         drawCircle(Color(0xFF5B52C8), radius = 3.5.dp.toPx(), center = Offset(0.8f * w, 0.25f * h))
     }
     Spacer(Modifier.height(4.dp))
+    val now = java.time.LocalDate.now()
+    val fmt = java.time.format.DateTimeFormatter.ofPattern("MMM d")
+    val startOfMonth = now.withDayOfMonth(1)
+    val midOfMonth = now.withDayOfMonth(15.coerceAtMost(now.lengthOfMonth()))
     Row(modifier = Modifier.fillMaxWidth()) {
-        Text("Apr 1", fontSize = 8.sp, color = MwTheme.text3)
+        Text(startOfMonth.format(fmt), fontSize = 8.sp, color = MwTheme.text3)
         Spacer(Modifier.weight(1f))
-        Text("Apr 15", fontSize = 8.sp, color = MwTheme.text3)
+        Text(midOfMonth.format(fmt), fontSize = 8.sp, color = MwTheme.text3)
         Spacer(Modifier.weight(1f))
-        Text("Apr 29", fontSize = 8.sp, color = MwTheme.text3)
+        Text(now.format(fmt), fontSize = 8.sp, color = MwTheme.text3)
     }
 }

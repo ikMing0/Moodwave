@@ -47,7 +47,7 @@ fun Sidebar(currentPage: Page, onPageSelected: (Page) -> Unit) {
         ) {
             SectionLabel(I18n.s.navMain)
             NavItem("🕐", I18n.s.navToday, currentPage == Page.TODAY) { onPageSelected(Page.TODAY) }
-            NavItem("📓", I18n.s.navJournal, currentPage == Page.JOURNAL, badge = "28") { onPageSelected(Page.JOURNAL) }
+            NavItem("📓", I18n.s.navJournal, currentPage == Page.JOURNAL, badge = "${AppViewModel.entries.size}") { onPageSelected(Page.JOURNAL) }
             NavItem("📊", I18n.s.navInsights, currentPage == Page.INSIGHTS) { onPageSelected(Page.INSIGHTS) }
             Spacer(Modifier.height(2.dp))
             SectionLabel(I18n.s.navLibrary)

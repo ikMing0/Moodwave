@@ -40,11 +40,11 @@ private fun pageConfig(): Map<Page, Triple<String, String, String>> {
     val monthYear = now.format(java.time.format.DateTimeFormatter.ofPattern("MMMM yyyy"))
     return mapOf(
         Page.TODAY to Triple(I18n.s.todayTitle, dateStr, I18n.s.newEntry),
-        Page.JOURNAL to Triple(I18n.s.journalTitle, "$entryCount entries", I18n.s.writeNow),
+        Page.JOURNAL to Triple(I18n.s.journalTitle, "$entryCount ${I18n.s.entries}", I18n.s.writeNow),
         Page.INSIGHTS to Triple(I18n.s.insightsTitle, monthYear, I18n.s.fullReport),
         Page.SOUNDSCAPES to Triple(I18n.s.soundscapesTitle, I18n.s.packsAvailable, I18n.s.customMix),
-        Page.FAVOURITES to Triple(I18n.s.favouritesTitle, "$favCount saved", I18n.s.browse),
-        Page.SETTINGS to Triple(I18n.s.settingsTitle, "Moodwave Pro", I18n.s.saveChanges)
+        Page.FAVOURITES to Triple(I18n.s.favouritesTitle, "$favCount ${I18n.s.saved}", I18n.s.browse),
+        Page.SETTINGS to Triple(I18n.s.settingsTitle, I18n.s.moodwaveProLabel, I18n.s.saveChanges)
     )
 }
 

@@ -37,12 +37,15 @@ fun moodChipColors(mood: String): Pair<Color, Color> = when (mood) {
 }
 
 private fun List<JournalEntryModel>.applyFilter(filter: String, query: String): List<JournalEntryModel> {
-    val moodMap = mapOf("😌 Calm" to "Calm", "😄 Happy" to "Happy", "😕 Meh" to "Meh", "😔 Low" to "Low")
+    val moodMap = mapOf(
+        "😌 ${I18n.s.moodCalm}" to "Calm", "😄 ${I18n.s.moodHappy}" to "Happy",
+        "😕 ${I18n.s.moodMeh}" to "Meh", "😔 ${I18n.s.moodLow}" to "Low"
+    )
     val now = java.time.LocalDate.now()
     val filtered = when (filter) {
-        "All" -> this
-        "🎵 With sound" -> filter { it.soundscape != null }
-        "This month" -> filter { it.date.month == now.month && it.date.year == now.year }
+        I18n.s.all -> this
+        I18n.s.withSound -> filter { it.soundscape != null }
+        I18n.s.thisMonth -> filter { it.date.month == now.month && it.date.year == now.year }
         else -> {
             val mood = moodMap[filter]
             if (mood != null) filter { it.mood == mood } else this
@@ -58,7 +61,7 @@ private fun List<JournalEntryModel>.applyFilter(filter: String, query: String): 
 fun JournalPage() {
     val entries = AppViewModel.entries
     var searchQuery by remember { mutableStateOf("") }
-    val filterLabels = listOf("All", "😌 Calm", "😄 Happy", "😕 Meh", "😔 Low", "🎵 With sound", "This month")
+    val filterLabels = listOf(I18n.s.all, "😌 ${I18n.s.moodCalm}", "😄 ${I18n.s.moodHappy}", "😕 ${I18n.s.moodMeh}", "😔 ${I18n.s.moodLow}", I18n.s.withSound, I18n.s.thisMonth)
     var selectedFilter by remember { mutableStateOf("All") }
     var selectedEntry by remember { mutableStateOf<JournalEntryModel?>(null) }
 
@@ -82,7 +85,7 @@ fun JournalPage() {
                     }
                 }
                 Spacer(Modifier.width(12.dp))
-                MwSearchField(value = searchQuery, onValueChange = { searchQuery = it }, placeholder = "Search entries…", modifier = Modifier.width(200.dp))
+                MwSearchField(value = searchQuery, onValueChange = { searchQuery = it }, placeholder = I18n.s.searchEntries, modifier = Modifier.width(200.dp))
             }
 
             Spacer(Modifier.height(24.dp))
@@ -93,7 +96,7 @@ fun JournalPage() {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("📝", fontSize = 36.sp)
                         Spacer(Modifier.height(10.dp))
-                        Text("No entries match your filter", fontSize = 14.sp, color = MwTheme.text2)
+                        Text(I18n.s.noEntriesMatch, fontSize = 14.sp, color = MwTheme.text2)
                     }
                 }
             } else {
@@ -188,7 +191,7 @@ private fun DetailOverlay(
     val soundIcons = mapOf("Rain forest" to "🌿", "Deep space" to "🌌", "Café window" to "☕", "Ocean cliff" to "🌊")
     val timeStr = AppViewModel.formatTime(entry.time)
     val monthAbbr = AppViewModel.formatMonthAbbr(entry.date)
-    val favLabel = if (entry.isFavourite) "♥ Favourited" else "♡ Favourite"
+    val favLabel = if (entry.isFavourite) I18n.s.favourited else I18n.s.favourite
 
     Box(
         modifier = Modifier.fillMaxSize()
@@ -237,7 +240,7 @@ private fun DetailOverlay(
                         Text(soundIcons[entry.soundscape] ?: "🎵", fontSize = 24.sp)
                         Column(modifier = Modifier.weight(1f)) {
                             Text(entry.soundscape, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = MwTheme.accentDark)
-                            Text("Played with this entry", fontSize = 11.5.sp, color = MwTheme.accent)
+                            Text(I18n.s.playedWithEntry, fontSize = 11.5.sp, color = MwTheme.accent)
                         }
                     }
                 }
@@ -246,7 +249,7 @@ private fun DetailOverlay(
             Box(Modifier.fillMaxWidth().height(1.dp).background(MwTheme.border))
             Row(modifier = Modifier.fillMaxWidth().padding(14.dp, 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 DetailButton(favLabel, Modifier.weight(1f)) { onToggleFav(entry.id) }
-                DetailButton("Delete", danger = true) { onDelete(entry.id) }
+                DetailButton(I18n.s.delete, danger = true) { onDelete(entry.id) }
             }
         }
     }

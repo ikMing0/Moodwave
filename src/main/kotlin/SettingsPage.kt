@@ -63,7 +63,7 @@ fun SettingsPage() {
                     "Sound & audio" -> {
                         val s = AppViewModel.settings
                         SettingsGroup(I18n.s.audio) {
-                            SettingsRow(I18n.s.fadeInDuration, I18n.s.fadeInDesc) { DropdownSelector(listOf("5 seconds", "10 seconds", "30 seconds"), s.fadeInDuration, "fadeInDuration") }
+                            SettingsRow(I18n.s.fadeInDuration, I18n.s.fadeInDesc) { DropdownSelector(listOf(I18n.s.seconds5, I18n.s.seconds10, I18n.s.seconds30), s.fadeInDuration, "fadeInDuration") }
                             SettingsRow(I18n.s.autoPlayOnOpen, I18n.s.autoPlayDesc) { ToggleSwitch(s.autoPlay, "autoPlay") }
                         }
                     }
@@ -202,11 +202,11 @@ private fun SubscriptionCard() {
     ) {
         Text(I18n.s.currentPlan, fontSize = 10.sp, fontWeight = FontWeight.Medium, letterSpacing = 1.sp, color = Color.White.copy(alpha = 0.5f))
         Spacer(Modifier.height(6.dp))
-        Text("Moodwave Pro ✦", fontSize = 18.sp, fontWeight = FontWeight.Medium, color = Color.White)
+        Text(I18n.s.moodwaveProLabel, fontSize = 18.sp, fontWeight = FontWeight.Medium, color = Color.White)
         Spacer(Modifier.height(3.dp))
-        Text("Renews May 29, 2026 · \$9.99/mo", fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
+        Text(I18n.s.renewsInfo, fontSize = 12.sp, color = Color.White.copy(alpha = 0.5f))
         Spacer(Modifier.height(14.dp))
-        listOf("Unlimited history & cloud sync", "AI-generated soundscapes", "All soundscape packs · 12 total").forEach { feat ->
+        listOf(I18n.s.subFeatureHistory, I18n.s.subFeatureAi, I18n.s.subFeaturePacks).forEach { feat ->
             Row(
                 modifier = Modifier.padding(bottom = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -329,7 +329,7 @@ private fun SmallButton(text: String, danger: Boolean = false, onClick: () -> Un
 
 @Composable
 private fun ThemeSelector() {
-    val currentLabel = if (MwTheme.isDark) "Dark" else "Light"
+    val currentLabel = if (MwTheme.isDark) I18n.s.darkTheme else I18n.s.lightTheme
     Box(
         modifier = Modifier
             .background(MwTheme.surface2, RoundedCornerShape(MwTheme.cornerSm))

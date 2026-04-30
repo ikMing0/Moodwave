@@ -120,8 +120,14 @@ private fun HeroCard() {
             .padding(22.dp)
     ) {
         Column {
+            val now = java.time.LocalDateTime.now()
+            val hour = now.hour
+            val timeIcon = when { hour < 6 -> "🌙"; hour < 12 -> "☀️"; hour < 18 -> "🌤️"; else -> "🌙" }
+            val greeting = when { hour < 12 -> I18n.s.goodMorning; hour < 18 -> I18n.s.goodAfternoon; else -> I18n.s.goodEvening }
+            val timeStr = now.format(java.time.format.DateTimeFormatter.ofPattern("h:mm a"))
+            val dayStr = now.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.getDefault())
             Text(
-                text = "🌙 Wednesday evening · 8:42 PM",
+                text = "$timeIcon $dayStr · $timeStr",
                 fontSize = 11.5.sp,
                 color = MwTheme.accent,
                 fontFamily = MwTheme.sansFont,
@@ -129,7 +135,7 @@ private fun HeroCard() {
             )
             Spacer(Modifier.height(10.dp))
             Text(
-                text = "${I18n.s.goodEvening}\n${I18n.s.howAreYou}",
+                text = "${greeting}\n${I18n.s.howAreYou}",
                 fontSize = 24.sp,
                 fontFamily = MwTheme.serifFont,
                 fontWeight = FontWeight.SemiBold,
@@ -152,7 +158,7 @@ private fun HeroCard() {
                         .padding(horizontal = 12.dp, vertical = 6.dp)
                 ) {
                     Text(
-                        text = "🔥 12-day streak — keep it going!",
+                        text = "🔥 ${AppViewModel.streak}-${I18n.s.streakKeepGoing}",
                         fontSize = 11.5.sp,
                         color = MwTheme.text1,
                         fontFamily = MwTheme.sansFont,
@@ -568,12 +574,16 @@ private fun NowPlayingPill(label: String) {
 
 @Composable
 private fun MiniCalendarCard() {
-    // April 2026: starts on Wednesday (index 3), 30 days
-    val startDayOfWeek = 3 // 0=Sun
-    val daysInMonth = 30
-    val today = 29
-    val highlightedDays = setOf(2, 5, 8, 11, 14, 17, 20, 23, 26, 29)
-    val dayHeaders = listOf("S", "M", "T", "W", "T", "F", "S")
+    val nowDate = java.time.LocalDate.now()
+    val firstOfMonth = nowDate.withDayOfMonth(1)
+    val startDayOfWeek = firstOfMonth.dayOfWeek.value % 7 // Monday=1..Sunday=7 -> Sun=0
+    val daysInMonth = nowDate.lengthOfMonth()
+    val today = nowDate.dayOfMonth
+    val entryDays = AppViewModel.entries
+        .filter { it.date.month == nowDate.month && it.date.year == nowDate.year }
+        .map { it.date.dayOfMonth }.toSet()
+    val highlightedDays = entryDays
+    val dayHeaders = listOf(I18n.s.daySun, I18n.s.dayMon, I18n.s.dayTue, I18n.s.dayWed, I18n.s.dayThu, I18n.s.dayFri, I18n.s.daySat)
 
     CardContainer {
         // Header
@@ -583,7 +593,7 @@ private fun MiniCalendarCard() {
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "April 2026",
+                text = nowDate.format(java.time.format.DateTimeFormatter.ofPattern("MMMM yyyy")),
                 fontSize = 13.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = MwTheme.text1,
